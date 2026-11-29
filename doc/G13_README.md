@@ -29,9 +29,8 @@
 | `scripts/gen_hazard_mix.py` | Deterministic Python generator for `sw/tests/hazard_mix.s`. |
 | `scripts/vivado_ooc_G13.tcl` | Vivado out-of-context synthesis and timing report generator for Basys 3. |
 | `doc/evidence/vivado/` | Vivado utilization, timing summary, worst-path and DRC reports, plus post-synthesis checkpoints. |
-| `build/synth_forward_unit.log` | Yosys synthesis log for the forwarding unit. |
-| `build/synth_wb_mux.log` | Yosys synthesis log for the write-back mux. |
-
+| `doc/evidence/synth_forward_unit.log` | Yosys synthesis log for the forwarding unit. |
+| `doc/evidence/synth_wb_mux.log` | Yosys synthesis log for the write-back mux. |
 | `Makefile` | Build targets for unit tests, lint, synthesis, waveform viewing and cleanup. |
 | `doc/forward_unit_wave.png` | GTKWave screenshot for the forwarding-unit testbench. |
 | `doc/wb_mux_wave.png` | GTKWave screenshot for the write-back mux testbench. |
