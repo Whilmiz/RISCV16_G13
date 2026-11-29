@@ -1,7 +1,7 @@
 `default_nettype none
 `include "rv16_defs.vh"
 
-// G13/T13: combinational mux in MEM; code 2'b11 must select zero.
+
 module wb_mux (
     input wire [1:0] wb_sel,
     input wire [15:0] mem_result, load_data, csr_rdata,
