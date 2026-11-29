@@ -1,5 +1,0 @@
-VCD info: dumpfile tb_wb_mux.vcd opened for output.
-T13-3: all four select values, including reserved 2'b11
-Checked 4004 mux cases
-PASS
-tb/tb_wb_mux.v:67: $finish called at 4004000 (1ps)
