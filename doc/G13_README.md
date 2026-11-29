@@ -3,8 +3,6 @@
 **Members:** Tanisha Mishra (250102100) · Ankit Chaurasiya (250102013) · Kunal Patil (250102055) · Pratibha (250102074)  
 **Module owner for integration questions:** [Name]
 
-> Replace the member and module-owner placeholders before submission. This README records the work and test evidence available in the current Group 13 repository. Do not mark T13-4 as passed until the integrated-core and trace-comparison results are available.
-
 ## 1. Files
 
 | File | Description |
@@ -27,10 +25,6 @@
 | `sw/tests/hazard_freeze.s` | Data-RAM load wait states while an M instruction is in EX. |
 | `sw/tests/hazard_mix.s` | 200-instruction pseudo-random hazard mix. |
 | `scripts/gen_hazard_mix.py` | Deterministic Python generator for `sw/tests/hazard_mix.s`. |
-| `scripts/vivado_ooc_G13.tcl` | Vivado out-of-context synthesis and timing report generator for Basys 3. |
-| `doc/evidence/vivado/` | Vivado utilization, timing summary, worst-path and DRC reports, plus post-synthesis checkpoints. |
-| `doc/evidence/synth_forward_unit.log` | Yosys synthesis log for the forwarding unit. |
-| `doc/evidence/synth_wb_mux.log` | Yosys synthesis log for the write-back mux. |
 | `Makefile` | Build targets for unit tests, lint, synthesis, waveform viewing and cleanup. |
 | `doc/forward_unit_wave.png` | GTKWave screenshot for the forwarding-unit testbench. |
 | `doc/wb_mux_wave.png` | GTKWave screenshot for the write-back mux testbench. |
@@ -186,14 +180,6 @@ using a virtual 50 MHz clock and zero I/O delays.
 They do not represent routed timing closure or full-core
 timing verification.
 
-Complete Vivado reports are available in:
-
-`doc/evidence/vivado/`
-
-The directory contains utilization, timing summary,
-worst-path, DRC reports and post-synthesis checkpoints.
-
-
 
 ## 6. Task-specific items
 
@@ -219,9 +205,6 @@ python3 scripts/gen_hazard_mix.py
 
 The generated file is deterministic for the fixed seed. Regeneration overwrites `sw/tests/hazard_mix.s`, so commit the generated result together with the generator.
 
-### 6.3 Integration status
-
-T13-4 requires all twelve programs to pass on G23's ISS and on the integrated core, followed by a clean trace comparison. The integrated-core run and its `pipe.log`/trace evidence were not available for this submission snapshot. Consequently, T13-4 is marked **PENDING**, not PASS.
 
 ## 7. Known issues
 
