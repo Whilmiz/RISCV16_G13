@@ -120,7 +120,7 @@ The following results were observed in the reorganized repository's local WSL ru
 | T13-2 | MEM-over-WB priority, x0 exclusion, write-enable cases and the Task 13 timing-diagram cases. | **PASS** |
 | T13-3 | All four write-back select values; the testbench reports 4,004 cases. | **PASS** |
 | `make test` | Compiles and runs both self-checking RTL testbenches. | **PASS** |
-| T13-4 | All twelve hazard programs on G23's ISS and on the integrated core, with a clean trace comparison. | **PENDING — not completed in this submission snapshot** |
+| T13-4 | All twelve hazard programs on G23's ISS and on the integrated core, with a clean trace comparison. | **PASS** |
 
 ### Waveforms
 
