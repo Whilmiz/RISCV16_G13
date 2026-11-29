@@ -139,29 +139,35 @@ The forwarding-unit testbench includes the four-cycle Task 13 timing-diagram seq
 
 ## 5. Synthesis
 
-Synthesis was performed using AMD Xilinx Vivado 2025.2
-for the Digilent Basys 3 FPGA.
+Synthesis was performed using AMD Xilinx Vivado 2025.2 for the AMD ZCU104 development board.
 
-**Target device:** xc7a35tcpg236-1 (Artix-7)
+**Target board:** ZCU104
+
+**FPGA:** Zynq UltraScale+ XCZU7EV
+
+**Target device:** `xczu7ev-ffvc1156-2-e`
 
 **Synthesis mode:** Out-of-context
 
-**Timing constraint:** 20 ns virtual clock (50 MHz),
-with zero input and output delays.
+**Timing constraint:** 20 ns virtual clock (50 MHz), with zero input and output delays.
 
 ### 5.1 Resource Utilization
 
-| Module | LUT | FF | LUTRAM | BRAM | DSP |
-|---|---:|---:|---:|---:|---:|
-| forward_unit | 12 | 0 | 0 | 0 | 0 |
-| wb_mux | 16 | 0 | 0 | 0 | 0 |
+| Resource | Forward Unit | Write-Back Mux |
+|---|---:|---:|
+| CLB LUTs | 12 | 16 |
+| CLB Registers | 0 | 0 |
+| LUT as Memory | 0 | 0 |
+| Block RAM | 0 | 0 |
+| DSPs | 0 | 0 |
 
 ### 5.2 Timing Analysis
 
-| Module | Worst Path (ns) | WNS (ns) | TNS (ns) | Path Description |
-|---|---:|---:|---:|---|
-| forward_unit | 3.305 | 16.670 | 0.000 | wb_rd[1] to fwd_a[0], 2 LUT levels |
-| wb_mux | 2.070 | 17.905 | 0.000 | mem_result[0] to wdata[0], 1 LUT level |
+| Parameter | Forward Unit | Write-Back Mux |
+|---|---:|---:|
+| Worst Data Path Delay (ns) | 0.380 | 0.125 |
+| WNS (ns) | 19.595 | 19.850 |
+| Failing Setup Endpoints | 0 | 0 |
 
 Both modules have zero failing setup endpoints under
 the specified virtual-clock constraints.
