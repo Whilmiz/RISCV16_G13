@@ -1,0 +1,189 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Sun Nov 29 10:01:04 2026
+| Host         : Ankit_LOQ13 running 64-bit major release  (build 9200)
+| Command      : report_timing -delay_type max -from [all_inputs] -to [all_outputs] -max_paths 10 -file {E:/Desktop/user files/riscV16-main/riscV16-main/doc/evidence/vivado/forward_unit_worst_paths.rpt}
+| Design       : forward_unit
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Synthesized
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Report
+
+Slack (MET) :             16.670ns  (required time - arrival time)
+  Source:                 wb_rd[1]
+                            (input port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            fwd_a[0]
+                            (output port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             VIRTUAL_50MHZ
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (VIRTUAL_50MHZ rise@20.000ns - VIRTUAL_50MHZ rise@0.000ns)
+  Data Path Delay:        3.305ns  (logic 0.248ns (7.504%)  route 3.057ns (92.496%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            0.000ns
+  Output Delay:           0.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  wb_rd[1] (IN)
+                         net (fo=2, unset)            0.973     0.973    wb_rd[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     1.097 r  fwd_a[0]_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    fwd_a[0]_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 r  fwd_a[0]_INST_0/O
+                         net (fo=0)                   0.973     3.305    fwd_a[0]
+                                                                      r  fwd_a[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                     20.000    20.000 r  
+                         ideal clock network latency
+                                                      0.000    20.000    
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.025    19.975    
+                         output delay                -0.000    19.975    
+  -------------------------------------------------------------------
+                         required time                         19.975    
+                         arrival time                          -3.305    
+  -------------------------------------------------------------------
+                         slack                                 16.670    
+
+Slack (MET) :             16.670ns  (required time - arrival time)
+  Source:                 wb_rd[1]
+                            (input port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            fwd_b[0]
+                            (output port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             VIRTUAL_50MHZ
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (VIRTUAL_50MHZ rise@20.000ns - VIRTUAL_50MHZ rise@0.000ns)
+  Data Path Delay:        3.305ns  (logic 0.248ns (7.504%)  route 3.057ns (92.496%))
+  Logic Levels:           2  (LUT6=2)
+  Input Delay:            0.000ns
+  Output Delay:           0.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  wb_rd[1] (IN)
+                         net (fo=2, unset)            0.973     0.973    wb_rd[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     1.097 r  fwd_b[0]_INST_0_i_2/O
+                         net (fo=1, unplaced)         1.111     2.208    fwd_b[0]_INST_0_i_2_n_0
+                         LUT6 (Prop_lut6_I1_O)        0.124     2.332 r  fwd_b[0]_INST_0/O
+                         net (fo=0)                   0.973     3.305    fwd_b[0]
+                                                                      r  fwd_b[0] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                     20.000    20.000 r  
+                         ideal clock network latency
+                                                      0.000    20.000    
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.025    19.975    
+                         output delay                -0.000    19.975    
+  -------------------------------------------------------------------
+                         required time                         19.975    
+                         arrival time                          -3.305    
+  -------------------------------------------------------------------
+                         slack                                 16.670    
+
+Slack (MET) :             16.868ns  (required time - arrival time)
+  Source:                 mem_rd[1]
+                            (input port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            fwd_a[1]
+                            (output port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             VIRTUAL_50MHZ
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (VIRTUAL_50MHZ rise@20.000ns - VIRTUAL_50MHZ rise@0.000ns)
+  Data Path Delay:        3.107ns  (logic 0.248ns (7.982%)  route 2.859ns (92.018%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+  Input Delay:            0.000ns
+  Output Delay:           0.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  mem_rd[1] (IN)
+                         net (fo=2, unset)            0.973     0.973    mem_rd[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     1.097 r  fwd_a[1]_INST_0_i_2/O
+                         net (fo=2, unplaced)         0.913     2.010    fwd_a[1]_INST_0_i_2_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124     2.134 r  fwd_a[1]_INST_0/O
+                         net (fo=0)                   0.973     3.107    fwd_a[1]
+                                                                      r  fwd_a[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                     20.000    20.000 r  
+                         ideal clock network latency
+                                                      0.000    20.000    
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.025    19.975    
+                         output delay                -0.000    19.975    
+  -------------------------------------------------------------------
+                         required time                         19.975    
+                         arrival time                          -3.107    
+  -------------------------------------------------------------------
+                         slack                                 16.868    
+
+Slack (MET) :             16.868ns  (required time - arrival time)
+  Source:                 mem_rd[1]
+                            (input port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            fwd_b[1]
+                            (output port clocked by VIRTUAL_50MHZ  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             VIRTUAL_50MHZ
+  Path Type:              Max at Slow Process Corner
+  Requirement:            20.000ns  (VIRTUAL_50MHZ rise@20.000ns - VIRTUAL_50MHZ rise@0.000ns)
+  Data Path Delay:        3.107ns  (logic 0.248ns (7.982%)  route 2.859ns (92.018%))
+  Logic Levels:           2  (LUT4=1 LUT6=1)
+  Input Delay:            0.000ns
+  Output Delay:           0.000ns
+  Clock Uncertainty:      0.025ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                      0.000     0.000 r  
+                         ideal clock network latency
+                                                      0.000     0.000    
+                         input delay                  0.000     0.000    
+                                                      0.000     0.000 r  mem_rd[1] (IN)
+                         net (fo=2, unset)            0.973     0.973    mem_rd[1]
+                         LUT6 (Prop_lut6_I5_O)        0.124     1.097 r  fwd_b[1]_INST_0_i_1/O
+                         net (fo=2, unplaced)         0.913     2.010    fwd_b[1]_INST_0_i_1_n_0
+                         LUT4 (Prop_lut4_I1_O)        0.124     2.134 r  fwd_b[1]_INST_0/O
+                         net (fo=0)                   0.973     3.107    fwd_b[1]
+                                                                      r  fwd_b[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+                         (clock VIRTUAL_50MHZ rise edge)
+                                                     20.000    20.000 r  
+                         ideal clock network latency
+                                                      0.000    20.000    
+                         clock pessimism              0.000    20.000    
+                         clock uncertainty           -0.025    19.975    
+                         output delay                -0.000    19.975    
+  -------------------------------------------------------------------
+                         required time                         19.975    
+                         arrival time                          -3.107    
+  -------------------------------------------------------------------
+                         slack                                 16.868    
+
+
+
+
