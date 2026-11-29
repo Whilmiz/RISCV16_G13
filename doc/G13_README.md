@@ -1,7 +1,7 @@
 # G13 -- T13: Forwarding Unit and Write-Back Mux
 
 **Members:** Tanisha Mishra (250102100) · Ankit Chaurasiya (250102013) · Kunal Patil (250102055) · Pratibha (250102074)  
-**Module owner for integration questions:** [Name]
+**Module owner for integration questions:** Kunal Patil
 
 ## 1. Files
 
@@ -212,5 +212,4 @@ The generated file is deterministic for the fixed seed. Regeneration overwrites 
 1. Full T13-4 integration and clean trace comparison remain pending.
 2. Cycle-by-cycle hazard timing has not been documented because the integrated-core `pipe.log` is not yet available.
 3. Vivado timing results are post-synthesis out-of-context estimates and do not represent routed timing closure or full-core timing verification.
-4. The module owner for integration questions must be identified before submission.
 
