@@ -47,7 +47,7 @@ endtask
             wb_sel=sel;
             evaluate;
         end
-        // Only the directed VCD is needed for a compact inspection waveform.
+       
         $dumpoff;
         for (i=0;i<1000;i=i+1) begin
             rnd = rnd * 32'd1664525 + 32'd1013904223;
