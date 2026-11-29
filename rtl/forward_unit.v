@@ -1,9 +1,7 @@
 `default_nettype none
 `include "rv16_defs.vh"
 
-// G13/T13: combinational forwarding selector (exact handbook port contract).
-// MEM > WB > register file. Use *_rf_wen, NEVER pipeline valid here:
-// during bus freeze the MEM/WB payload is held while valid may be zero.
+
 module forward_unit (
     input wire [3:0] ex_rs1, ex_rs2,
     input wire [3:0] mem_rd,
