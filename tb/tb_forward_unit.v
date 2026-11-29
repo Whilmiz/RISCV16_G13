@@ -1,9 +1,8 @@
 `default_nettype none
 `timescale 1ns/1ps
 `include "rv16_defs.vh"
-// Unit testbench for forward_unit (T13-1, T13-2).
-// The DUT is purely combinational; clk exists only so the waveform shows the
-// handbook timing diagram (I2..I5, one instruction in EX per clock cycle).
+
+
 module tb_forward_unit;
     reg        clk;
     reg  [3:0] ex_rs1, ex_rs2, mem_rd, wb_rd;
@@ -19,11 +18,11 @@ module tb_forward_unit;
         .fwd_a(fwd_a),   .fwd_b(fwd_b)
     );
 
-    // Free-running clock, 10 ns period (used only by the timing-diagram section).
+   
     initial clk = 1'b0;
     always #5 clk = ~clk;
 
-    // Independent reference: nearest producer wins, x0 is never forwarded.
+   
     function [1:0] reference;
         input [3:0] source_reg, mem_dest, wb_dest;
         input       mem_enable, wb_enable;
@@ -38,7 +37,7 @@ module tb_forward_unit;
         end
     endfunction
 
-    // Compare DUT against the reference for the currently driven inputs.
+   
     task evaluate;
         begin
             #1;
@@ -55,9 +54,7 @@ module tb_forward_unit;
         end
     endtask
 
-    // One clock cycle of the handbook timing diagram: inputs change on the
-    // rising edge, are checked against the reference AND against the values
-    // printed in the diagram.
+    
     task diagram_cycle;
         input [8*2-1:0] name;
         input [3:0] rs1, rs2, mrd, wrd;
@@ -84,32 +81,30 @@ module tb_forward_unit;
         $dumpfile("tb_forward_unit.vcd");
         $dumpvars(0, tb_forward_unit);
 
-        // ---- Handbook timing diagram (I1 add x1 / I2 sub x2,x1,x3 /
-        //      I3 or x4,x1,x2 / I4 and x5,x1,x0 / I5 xor x6,x4,x4) ----
-        // Cycle      instr in EX   rs1 rs2  mem_rd wb_rd  mem_we wb_we  fwd_a    fwd_b
+      
         diagram_cycle("I2", 4'd1, 4'd3, 4'd1, 4'd0, 1'b1, 1'b0, `FWD_MEM, `FWD_RF );
         diagram_cycle("I3", 4'd1, 4'd2, 4'd2, 4'd1, 1'b1, 1'b1, `FWD_WB,  `FWD_MEM);
         diagram_cycle("I4", 4'd1, 4'd0, 4'd4, 4'd2, 1'b1, 1'b1, `FWD_RF,  `FWD_RF );
         diagram_cycle("I5", 4'd4, 4'd4, 4'd5, 4'd4, 1'b1, 1'b1, `FWD_WB,  `FWD_WB );
-        @(posedge clk); #1;   // hold the last values for one more cycle in the VCD
+        @(posedge clk); #1;   
 
-        // ---- T13-2 directed corner cases (still clocked, so they appear in the VCD) ----
+        // ---- T13-2 directed corner cases ----
         $display("T13-2: priority, x0 exclusion, enable=0, held WB on freeze");
         @(posedge clk);
         ex_rs1 = 4'd5; ex_rs2 = 4'd5; mem_rd = 4'd5; wb_rd = 4'd5;
-        mem_rf_wen = 1; wb_rf_wen = 1; evaluate;          // MEM wins over WB
+        mem_rf_wen = 1; wb_rf_wen = 1; evaluate;          
         @(posedge clk);
-        ex_rs1 = 4'd0; ex_rs2 = 4'd0; mem_rd = 4'd0; wb_rd = 4'd0; evaluate; // x0 never forwarded
+        ex_rs1 = 4'd0; ex_rs2 = 4'd0; mem_rd = 4'd0; wb_rd = 4'd0; evaluate; 
         @(posedge clk);
         ex_rs1 = 4'd5; ex_rs2 = 4'd5; mem_rd = 4'd5; wb_rd = 4'd5;
-        mem_rf_wen = 0; wb_rf_wen = 1; evaluate;          // held WB (valid is not an input)
+        mem_rf_wen = 0; wb_rf_wen = 1; evaluate;          
         @(posedge clk);
         mem_rf_wen = 1; wb_rf_wen = 0; evaluate;
         @(posedge clk);
         mem_rf_wen = 0; wb_rf_wen = 0; evaluate;
         @(posedge clk); #1;
 
-        // ---- T13-1 exhaustive: keep the VCD small by switching dumping off ----
+        // ---- T13-1  ----
         $dumpoff;
         $display("T13-1: exhaustive 16^4 * 4 = 262144 input combinations");
         for (a = 0; a < 16; a = a + 1)
