@@ -1,7 +1,7 @@
 # G13 -- T13: Forwarding Unit and Write-Back Mux
 
-**Members:** Tanisha Mishra (250102100) · Ankit Chaurasiya (250102013) · Kunal Patil (250102055) · Pratibha (250102074)  
-**Module owner for integration questions:** Kunal Patil
+**Members:** Tanisha Mishra (250102100) · Ankit Chaurasiya (250102013) · Kunal Narendra Kavar (250102055) · Pratibha (250102074)  
+**Module owner for integration questions:** Kunal Narendra Kavar
 
 ## 1. Files
 
